@@ -21,11 +21,24 @@
       max-width: 480px;
       height: 100vh;
       background: #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     video {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      position: relative;
+      z-index: 2;
+    }
+    .estado-carga {
+      position: absolute;
+      z-index: 1;
+      text-align: center;
+      color: #aaa;
+      font-size: 14px;
+      padding: 20px;
     }
     .barra-superior {
       position: absolute;
@@ -68,13 +81,15 @@
 </head>
 <body>
   <div class="contenedor">
+    <div id="mensajeEstado" class="estado-carga">Cargando presentación...</div>
+
     <div class="barra-superior">
       <button id="btnSonido" class="btn">🔊 Activar sonido</button>
       <a href="https://arvizucantautor.bio.link/" class="btn">Saltar ➔</a>
     </div>
 
-    <video id="videoIntro" autoplay muted playsinline>
-     <source src="intro.mp4" type="video/mp4">
+    <video id="videoIntro" autoplay muted playsinline preload="auto">
+      <source src="intro.mp4" type="video/mp4">
     </video>
 
     <div class="pie">
@@ -87,9 +102,21 @@
   <script>
     const video = document.getElementById('videoIntro');
     const btnSonido = document.getElementById('btnSonido');
+    const estado = document.getElementById('mensajeEstado');
     const destino = 'https://arvizucantautor.bio.link/';
 
+    // Forzar reproducción automática al abrir
+    video.play().catch(() => {
+      estado.textContent = 'Toca la pantalla o "Activar sonido" para iniciar';
+    });
+
+    // Avisar si el archivo intro.mp4 no se encuentra o tiene otro nombre
+    video.addEventListener('error', () => {
+      estado.textContent = 'No se encontró "intro.mp4". Revisa el nombre exacto en GitHub.';
+    }, true);
+
     btnSonido.addEventListener('click', () => {
+      if (video.paused) video.play();
       video.muted = !video.muted;
       btnSonido.textContent = video.muted ? '🔊 Activar sonido' : '🔇 Silenciar';
     });
