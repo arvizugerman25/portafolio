@@ -1,1 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Germán Arvizu | Música, Producción y Tecnología</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0b0b0b;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .contenedor {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      background: #111111;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .barra-superior {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 10;
+    }
+    .btn {
+      background: rgba(15, 15, 15, 0.85);
+      color: #f5c84c;
+      border: 1px solid #f5c84c;
+      padding: 10px 16px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-principal {
+      background: #f5c84c;
+      color: #0b0b0b;
+      border: none;
+      display: block;
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      text-align: center;
+    }
+    .pie {
+      position: absolute;
+      bottom: 24px;
+      left: 16px;
+      right: 16px;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <div class="barra-superior">
+      <button id="btnSonido" class="btn">🔊 Activar sonido</button>
+      <a href="https://arvizucantautor.bio.link/" class="btn">Saltar ➔</a>
+    </div>
 
+    <video id="videoIntro" autoplay muted playsinline>
+      <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+    </video>
+
+    <div class="pie">
+      <a href="https://arvizucantautor.bio.link/" class="btn btn-principal">
+        Ir a mis redes y servicios ➔
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById('videoIntro');
+    const btnSonido = document.getElementById('btnSonido');
+    const destino = 'https://arvizucantautor.bio.link/';
+
+    btnSonido.addEventListener('click', () => {
+      video.muted = !video.muted;
+      btnSonido.textContent = video.muted ? '🔊 Activar sonido' : '🔇 Silenciar';
+    });
+
+    video.addEventListener('ended', () => {
+      window.location.href = destino;
+    });
+  </script>
+</body>
+</html>
